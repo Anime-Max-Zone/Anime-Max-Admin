@@ -11,7 +11,7 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Firebase SDKs (Database script add kar diya gaya hai) -->
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
@@ -44,29 +44,21 @@
 
         <!-- Password Input with Show/Hide Icon -->
         <div class="input-group" style="position: relative;">
+            <!-- Left Side Lock Icon -->
             <i class="fa-solid fa-lock"></i>
-            <!-- style="padding-right: 40px;" isliye lagaya hai taaki text eye icon ke neeche na chhupe -->
-            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required style="padding-right: 40px;">
             
-            <!-- Eye Icon -->
+            <!-- Input Field (Padding right diya hai taaki text eye icon ke neeche na aaye) -->
+            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required style="padding-right: 45px;">
+            
+            <!-- Right Side Eye Icon -->
             <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; z-index: 10;"></i>
         </div>
 
         <!-- Login Button -->
-        <button type="button" id="loginBtn" class="admin-btn">Login</button>
-        
-        <div class="divider">
-            <span>OR</span>
-        </div>
-
-        <!-- Google Login Button -->
-        <button type="button" id="googleLoginBtn" class="admin-btn google-btn">
-            <i class="fa-brands fa-google" style="color: #DB4437; font-size: 18px;"></i>
-            Continue with Google
-        </button>
+        <button type="button" id="loginBtn" class="admin-btn" style="margin-top: 10px;">Login</button>
 
         <!-- Error Message Display Area -->
-        <p id="loginError" class="error-msg"></p>
+        <p id="loginError" class="error-msg" style="color: #ff4d4d; font-size: 14px; text-align: center; margin-top: 15px;"></p>
     </div>
 
     <!-- Admin JS File (Login Logic) -->
@@ -79,11 +71,11 @@
             const password = document.querySelector('#adminPassword');
 
             togglePassword.addEventListener('click', function (e) {
-                // Toggle the type attribute
+                // Password type toggle karein
                 const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
                 password.setAttribute('type', type);
                 
-                // Toggle the eye / eye-slash icon
+                // Eye icon ko change karein (Eye se Eye-slash)
                 this.classList.toggle('fa-eye');
                 this.classList.toggle('fa-eye-slash');
             });
