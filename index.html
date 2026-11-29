@@ -42,10 +42,14 @@
             <input type="email" id="adminEmail" placeholder="Email Address" autocomplete="email" required>
         </div>
 
-        <!-- Password Input -->
-        <div class="input-group">
+        <!-- Password Input with Show/Hide Icon -->
+        <div class="input-group" style="position: relative;">
             <i class="fa-solid fa-lock"></i>
-            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required>
+            <!-- style="padding-right: 40px;" isliye lagaya hai taaki text eye icon ke neeche na chhupe -->
+            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required style="padding-right: 40px;">
+            
+            <!-- Eye Icon -->
+            <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; z-index: 10;"></i>
         </div>
 
         <!-- Login Button -->
@@ -67,5 +71,23 @@
 
     <!-- Admin JS File (Login Logic) -->
     <script src="admin.js"></script>
+
+    <!-- Script for Password Show/Hide -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.querySelector('#togglePassword');
+            const password = document.querySelector('#adminPassword');
+
+            togglePassword.addEventListener('click', function (e) {
+                // Toggle the type attribute
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+                
+                // Toggle the eye / eye-slash icon
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
 </body>
 </html>
