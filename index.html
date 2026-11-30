@@ -37,21 +37,22 @@
         <p class="subtitle">Login to manage your content</p>
 
         <!-- Email Input -->
-        <div class="input-group">
-            <i class="fa-solid fa-envelope"></i>
-            <input type="email" id="adminEmail" placeholder="Email Address" autocomplete="email" required>
+        <div class="input-group" style="position: relative;">
+            <!-- Locked email icon to left -->
+            <i class="fa-solid fa-envelope" style="position: absolute; left: 15px; right: auto; top: 50%; transform: translateY(-50%); z-index: 1;"></i>
+            <input type="email" id="adminEmail" placeholder="Email Address" autocomplete="email" required style="padding-left: 45px;">
         </div>
 
         <!-- Password Input with Show/Hide Icon -->
         <div class="input-group" style="position: relative;">
-            <!-- Left Side Lock Icon -->
-            <i class="fa-solid fa-lock"></i>
+            <!-- Lock Icon (Left) - Forced to Left -->
+            <i class="fa-solid fa-lock" style="position: absolute; left: 15px; right: auto; top: 50%; transform: translateY(-50%); z-index: 1;"></i>
             
-            <!-- Input Field (Padding right diya hai taaki text eye icon ke neeche na aaye) -->
-            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required style="padding-right: 45px;">
+            <!-- Input Field -->
+            <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required style="padding-left: 45px; padding-right: 45px;">
             
-            <!-- Right Side Eye Icon -->
-            <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; z-index: 10;"></i>
+            <!-- Eye Icon (Right) - Forced to Right with !important -->
+            <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px !important; left: auto !important; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; z-index: 10;"></i>
         </div>
 
         <!-- Login Button -->
