@@ -48,19 +48,31 @@
     width: 100%;
 }
 
-.input-group i {
+/* Default Icon Style (Left Side) */
+.input-group > i {
     position: absolute;
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
     color: #666;
+    z-index: 1;
 }
 
+/* FIXED: Eye Icon Style (Right Side) */
+.input-group #togglePassword {
+    left: auto !important; /* Left ko clear karega */
+    right: 15px !important; /* Right side me fix karega */
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Input Fields */
 .input-group input {
     width: 100%;
     background: #1a1a24;
     border: 1px solid #2a2a35;
-    padding: 14px 15px 14px 45px; /* Left padding icon ke liye */
+    /* Dono side padding di hai taaki text icons ke upar na aaye */
+    padding: 14px 45px 14px 45px; 
     border-radius: 8px;
     color: #fff;
     font-size: 14px;
@@ -91,45 +103,7 @@
     background: #9333ea;
 }
 
-.google-btn {
-    background: #fff;
-    color: #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.google-btn:hover {
-    background: #eee;
-}
-
-.divider {
-    text-align: center;
-    margin: 20px 0;
-    position: relative;
-}
-
-.divider::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: #2a2a35;
-    z-index: 1;
-}
-
-.divider span {
-    background: #0d0d12;
-    padding: 0 10px;
-    color: #666;
-    position: relative;
-    z-index: 2;
-    font-size: 12px;
-}
-
+/* --- ERROR MSG --- */
 .error-msg {
     color: #ff4d4d;
     text-align: center;
