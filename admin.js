@@ -123,7 +123,19 @@ document.addEventListener('DOMContentLoaded', () => {
             auth.signInWithEmailAndPassword(email, password)
                 .then(() => { window.location.href = 'admin-dashboard.html'; })
                 .catch((error) => {
-                    loginError.innerText = "Invalid Email or Password!"; loginError.style.color = "#ff4d4d";
+                    // ✅ FIX: Ab exact error console me dikhega
+                    console.error("Login Error Code:", error.code);
+                    console.error("Login Error Message:", error.message);
+                    
+                    // UI me friendly message dikhana
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                        loginError.innerText = "Invalid Email or Password!";
+                    } else if (error.code === 'auth/unauthorized-domain') {
+                        loginError.innerText = "Domain not authorized in Firebase!";
+                    } else {
+                        loginError.innerText = "Error: " + error.message;
+                    }
+                    loginError.style.color = "#ff4d4d";
                 });
         });
     }
